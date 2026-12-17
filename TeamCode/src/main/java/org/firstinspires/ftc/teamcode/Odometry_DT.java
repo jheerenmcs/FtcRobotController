@@ -33,7 +33,7 @@ public class Odometry_DT extends OpMode
      */
 
     Servo   Drop_System;
-    //DcMotor Snail;
+    DcMotor Snail;
     //Ditto, but for our thrower and servo door.
     //Servo Servo_Holding;
     DcMotor Intake;
@@ -67,7 +67,7 @@ public class Odometry_DT extends OpMode
         //Servo_Holding = hardwareMap.servo.get("Servo_Holding");
         /*X_Axis = hardwareMap.dcMotor.get("X_Axis");
         Y_Axis = hardwareMap.dcMotor.get("Y_Axis"); */
-        //Snail = hardwareMap.dcMotor.get("Snail");
+        Snail = hardwareMap.dcMotor.get("Snail");
         Intake = hardwareMap.dcMotor.get("Intake");
 
         Drop_System = hardwareMap.servo.get("Drop_System");
