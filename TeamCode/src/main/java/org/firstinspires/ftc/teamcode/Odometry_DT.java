@@ -132,7 +132,7 @@ public class Odometry_DT extends OpMode
         }
         //This is fast strafe
 
-        //Catapult Controls.
+        //Snail Controls.
         if (gamepad2.x)
         {
             Snail.setMode(DcMotor.RunMode.RUN_TO_POSITION);
