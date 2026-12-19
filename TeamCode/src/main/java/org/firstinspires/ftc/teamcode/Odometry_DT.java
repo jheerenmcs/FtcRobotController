@@ -37,6 +37,7 @@ public class Odometry_DT extends OpMode
     //Ditto, but for our thrower and servo door.
     //Servo Servo_Holding;
     DcMotor Intake;
+    DcMotor Conveyor;
 
 
     /*Odometry
@@ -69,7 +70,7 @@ public class Odometry_DT extends OpMode
         Y_Axis = hardwareMap.dcMotor.get("Y_Axis"); */
         Snail = hardwareMap.dcMotor.get("Snail");
         Intake = hardwareMap.dcMotor.get("Intake");
-
+        Conveyor = hardwareMap.dcMotor.get("Conveyor");
         Drop_System = hardwareMap.servo.get("Drop_System");
 
         /*
@@ -160,7 +161,15 @@ public class Odometry_DT extends OpMode
         {
             Intake.setPower(-1);
         }
-        else if (gamepad2.aWasPressed())
+        else if (gamepad2.yWasReleased())
+        {
+            Intake.setPower(0);
+        }
+        if (gamepad2.aWasPressed())
+        {
+            Intake.setPower(1);
+        }
+        else if (gamepad2.aWasReleased())
         {
             Intake.setPower(0);
         }
@@ -175,7 +184,23 @@ public class Odometry_DT extends OpMode
             Drop_System.setPosition(0.45);
         }
 
-
+        //Conveyor System
+        if (gamepad2.dpadUpWasPressed())
+        {
+            Conveyor.setPower(1);
+        }
+        else if (gamepad1.dpadUpWasReleased())
+        {
+            Conveyor.setPower(0);
+        }
+        if (gamepad2.dpadDownWasPressed())
+        {
+            Conveyor.setPower(-1);
+        }
+        else if (gamepad2.dpadDownWasReleased())
+        {
+            Conveyor.setPower(0);
+        }
         //Telemetry Data
         telemetry.addData("[Servo Position]",
                 Drop_System.getPosition());
